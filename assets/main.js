@@ -810,6 +810,7 @@
     if(!link) return;
     var dialog = link.closest('dialog');
     if(dialog && dialog.open) dialog.close();
-    show('Открываем бота Марины', 'Нажми «Старт» - и ты в листе ожидания. О старте записи на 2027 сообщим в боте.');
+    var isTest = new URL(link.href).searchParams.get('start').indexOf('minitest') === 0;
+    show('Открываем бота Марины', isTest ? 'Нажми «Старт» и пройди мини-тест. После него бот запишет тебя в лист ожидания потока 4 января.' : 'Нажми «Старт» - бот запишет тебя в лист ожидания потока 4 января.');
   });
 })();
